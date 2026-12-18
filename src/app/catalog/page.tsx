@@ -1,10 +1,24 @@
 import Link from 'next/link';
 
-const products = [
-  { name: 'Café Verde', type: 'Редуктор объёма', volume: '1 л', price: 'Уточняется' },
-  { name: 'Ultra Fast Keratin', type: 'Кератин', volume: '1 л', price: 'Уточняется' },
-  { name: 'Bamboo Thérapie', type: 'Восстановление', volume: '500 г', price: 'Уточняется' },
-] as const;
+import { formatRubles } from '@/lib/format';
+
+type Product = {
+  name: string;
+  type: string;
+  volume: string;
+  retail: number | null;
+  wholesale: number | null;
+};
+
+function priceLabel(amount: number | null) {
+  return amount === null ? 'Уточняется' : formatRubles(amount);
+}
+
+const products: Product[] = [
+  { name: 'Café Verde', type: 'Редуктор объёма', volume: '1 л', retail: null, wholesale: null },
+  { name: 'Ultra Fast Keratin', type: 'Кератин', volume: '1 л', retail: null, wholesale: null },
+  { name: 'Bamboo Thérapie', type: 'Восстановление', volume: '500 г', retail: null, wholesale: null },
+];
 
 export default function CatalogPage() {
   return (
@@ -19,10 +33,10 @@ export default function CatalogPage() {
       </header>
       <section className="section">
         <div className="container">
-          <p className="eyebrow">Каталог / оптовые позиции</p>
+          <p className="eyebrow">Оптом и в розницу</p>
           <div className="section__heading">
             <h1>Продукты Filó</h1>
-            <p>Ассортимент и наличие нового регионального дистрибьютора. Цены и условия подтверждаются в заявке.</p>
+            <p>Демонстрационный каталог. Цены за единицу и условия опта уточняются. Приём заявок пока закрыт.</p>
           </div>
           <div className="cards">
             {products.map((product) => (
@@ -30,8 +44,10 @@ export default function CatalogPage() {
                 <span className="eyebrow">{product.type}</span>
                 <h2>{product.name}</h2>
                 <p>{product.volume}</p>
-                <p>{product.price}</p>
-                <button className="button" type="button">Добавить в заявку</button>
+                <dl className="prices">
+                  <div><dt>Розница</dt><dd>{priceLabel(product.retail)}</dd></div>
+                  <div><dt>Опт</dt><dd>{priceLabel(product.wholesale)}</dd></div>
+                </dl>
               </article>
             ))}
           </div>

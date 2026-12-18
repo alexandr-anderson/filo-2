@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const benefits = [
-  ['01', 'Оптовый каталог', 'Актуальные позиции, объёмы, цены и наличие для салонов и мастеров.'],
+  ['01', 'Две цены', 'Для каждого объёма указаны розничная и оптовая цены за единицу.'],
   ['02', 'Региональная поставка', 'Условия доставки и самовывоза, которые подходят вашему региону.'],
   ['03', 'Связь с дистрибьютором', 'Соберите заявку и отправьте её менеджеру в Telegram.'],
 ] as const;
@@ -13,7 +13,7 @@ export default function HomePage() {
         <div className="container site-header__inner">
           <Link className="brand" href="/">Filó Professional</Link>
           <nav className="nav" aria-label="Основная навигация">
-            <a href="#benefits">Для партнёров</a>
+            <a href="#benefits">Условия заказа</a>
             <a href="#how-it-works">Как заказать</a>
             <Link className="nav__cta" href="/catalog">Открыть каталог</Link>
           </nav>
@@ -24,11 +24,11 @@ export default function HomePage() {
         <section className="hero">
           <div className="container hero__grid">
             <div>
-              <p className="eyebrow">Профессиональный уход для бизнеса</p>
-              <h1>Оптовые решения Filó для работы в салоне</h1>
+              <p className="eyebrow">Оптом и в розницу</p>
+              <h1>Косметика Filó для волос</h1>
               <p className="hero__text">
-                Каталог профессиональной косметики для волос с понятными условиями поставки,
-                актуальным наличием и прямой связью с региональным дистрибьютором.
+                Профессиональные средства из Бразилии для салонных процедур и домашнего ухода.
+                Посмотрите примеры продукции в каталоге.
               </p>
               <div className="actions">
                 <Link className="button" href="/catalog">Перейти в каталог</Link>
@@ -36,9 +36,9 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero__panel" aria-label="Информация о поставках">
-              <small>Filó Professional / для партнёров</small>
+              <small>Filó Professional / для салона и дома</small>
               <strong>Соберите заказ.<br />Уточните условия.<br />Получите поставку.</strong>
-              <span>Оптовые цены открыты для просмотра.</span>
+              <span>Приём заявок скоро откроется.</span>
             </div>
           </div>
         </section>
@@ -46,8 +46,8 @@ export default function HomePage() {
         <section className="section section--surface" id="benefits">
           <div className="container">
             <div className="section__heading">
-              <h2>Сайт для оптовой работы, а не для случайной покупки</h2>
-              <p>Новый регион, свои условия, свой каталог. Все ключевые данные поддерживает администратор.</p>
+              <h2>Как заказать продукцию Filó</h2>
+              <p>После запуска вы сможете собрать заказ и согласовать доставку с менеджером.</p>
             </div>
             <div className="cards">
               {benefits.map(([number, title, text]) => (
@@ -64,12 +64,12 @@ export default function HomePage() {
         <section className="section" id="how-it-works">
           <div className="container">
             <div className="section__heading">
-              <h2>Как оформить оптовую заявку</h2>
+              <h2>Три шага до заказа</h2>
               <p>Без онлайн-оплаты и лишних кабинетов. Финальные условия подтверждает менеджер.</p>
             </div>
             <div className="cards">
               <article className="card"><span className="card__number">01</span><h3>Выберите товары</h3><p>Откройте каталог, изучите варианты и добавьте позиции в заявку.</p></article>
-              <article className="card"><span className="card__number">02</span><h3>Укажите детали</h3><p>Оставьте контакт, город, салон или ИП и удобный способ доставки.</p></article>
+              <article className="card"><span className="card__number">02</span><h3>Укажите детали</h3><p>Укажите контакт, город и удобный способ доставки.</p></article>
               <article className="card"><span className="card__number">03</span><h3>Напишите менеджеру</h3><p>Сайт подготовит сообщение для Telegram. Цены и сроки подтвердит дистрибьютор.</p></article>
             </div>
           </div>
@@ -78,8 +78,8 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container site-footer__inner">
-          <div><Link className="brand" href="/">Filó Professional</Link><p>Официальный региональный дистрибьютор профессиональной косметики для волос.</p></div>
-          <div><Link href="/catalog">Каталог</Link><br /><a href="#benefits">Партнёрам</a></div>
+          <div><Link className="brand" href="/">Filó Professional</Link><p>Региональный дистрибьютор профессиональной косметики для волос.</p></div>
+          <div><Link href="/catalog">Каталог</Link><br /><a href="#benefits">Условия заказа</a></div>
         </div>
       </footer>
     </>
