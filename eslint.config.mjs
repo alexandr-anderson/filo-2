@@ -5,7 +5,7 @@ import globals from 'globals';
 
 export default tseslint.config(
   {
-    ignores: ['.next/**', 'node_modules/**', 'storage/**', 'drizzle/**', '.claude/**', 'docs/**', 'design-system/**'],
+    ignores: ['.next/**', 'tmp/**', 'dist/**', 'timeweb/**/*.js', 'node_modules/**', 'storage/**', 'drizzle/**', '.claude/**', 'docs/**', 'design-system/**'],
   },
   js.configs.recommended,
   ...next,
